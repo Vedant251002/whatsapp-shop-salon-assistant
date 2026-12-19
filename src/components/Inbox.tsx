@@ -82,28 +82,28 @@ export function Inbox({ activeId }: { activeId: number | null }) {
 
   return (
     <div className="flex h-screen">
-      <div className="w-80 shrink-0 overflow-y-auto border-r border-slate-200 bg-white">
-        <div className="border-b border-slate-200 px-5 py-4">
+      <div className="w-80 shrink-0 overflow-y-auto border-r border-white/10 bg-white/[0.04]">
+        <div className="border-b border-white/10 px-5 py-4">
           <h1 className="font-semibold">Inbox</h1>
-          <p className="text-xs text-slate-500">Chats needing a person are shown first</p>
+          <p className="text-xs text-slate-400">Chats needing a person are shown first</p>
         </div>
         {items.map((c) => (
           <Link
             key={c.id}
             href={`/inbox/${c.id}`}
-            className={`block border-b border-slate-100 px-5 py-3 hover:bg-slate-50 ${c.id === activeId ? "bg-emerald-50" : ""}`}
+            className={`block border-b border-white/5 px-5 py-3 hover:bg-white/[0.03] ${c.id === activeId ? "bg-emerald-500/10" : ""}`}
           >
             <div className="flex items-center justify-between gap-2">
               <p className="truncate text-sm font-medium">{c.name ?? phone(c.phone)}</p>
               {c.needsStaff ? (
-                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-amber-700">Needs you</span>
+                <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-semibold uppercase text-amber-300">Needs you</span>
               ) : c.mode === "staff" ? (
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-slate-600">Staff</span>
+                <span className="rounded-full bg-white/[0.06] px-2 py-0.5 text-[10px] font-semibold uppercase text-slate-300">Staff</span>
               ) : (
-                <span className="rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-semibold uppercase text-violet-600">Bot</span>
+                <span className="rounded-full bg-violet-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase text-violet-400">Bot</span>
               )}
             </div>
-            <p className="mt-0.5 line-clamp-1 text-xs text-slate-500">
+            <p className="mt-0.5 line-clamp-1 text-xs text-slate-400">
               {c.lastMessage?.sender === "bot" ? "Bot: " : c.lastMessage?.sender === "staff" ? "Staff: " : ""}
               {c.lastMessage?.body}
             </p>
@@ -113,10 +113,10 @@ export function Inbox({ activeId }: { activeId: number | null }) {
 
       {detail ? (
         <div className="flex flex-1 flex-col">
-          <header className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-3">
+          <header className="flex items-center justify-between border-b border-white/10 bg-white/[0.04] px-6 py-3">
             <div>
               <p className="font-semibold">{detail.customer.name ?? phone(detail.customer.phone)}</p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-400">
                 {phone(detail.customer.phone)} ·{" "}
                 {detail.mode === "staff" ? `Handled by ${detail.takenOverBy ?? "staff"}` : "Bot is replying"}
               </p>
@@ -126,7 +126,7 @@ export function Inbox({ activeId }: { activeId: number | null }) {
             </button>
           </header>
           {detail.mode === "staff" && (
-            <div className="bg-amber-50 px-6 py-2 text-center text-xs text-amber-800">
+            <div className="bg-amber-500/10 px-6 py-2 text-center text-xs text-amber-300">
               The bot is paused for this customer. Your replies go straight to their WhatsApp.
             </div>
           )}
@@ -137,30 +137,30 @@ export function Inbox({ activeId }: { activeId: number | null }) {
               ))}
               <div ref={bottom} />
             </div>
-            <aside className="hidden w-64 shrink-0 overflow-y-auto border-l border-slate-200 bg-white p-4 text-sm xl:block">
-              <p className="text-xs font-semibold uppercase text-slate-500">Upcoming appointments</p>
-              {detail.customer.bookings.length === 0 && <p className="mt-2 text-slate-500">None</p>}
+            <aside className="hidden w-64 shrink-0 overflow-y-auto border-l border-white/10 bg-white/[0.04] p-4 text-sm xl:block">
+              <p className="text-xs font-semibold uppercase text-slate-400">Upcoming appointments</p>
+              {detail.customer.bookings.length === 0 && <p className="mt-2 text-slate-400">None</p>}
               {detail.customer.bookings.map((b) => (
-                <div key={b.id} className="mt-2 rounded-lg bg-slate-50 p-2">
+                <div key={b.id} className="mt-2 rounded-lg bg-white/[0.03] p-2">
                   <p className="font-medium">{b.service.name}</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-400">
                     {when(b.start)} with {b.staff.name}
                   </p>
                 </div>
               ))}
-              <p className="mt-5 text-xs font-semibold uppercase text-slate-500">Kept aside</p>
-              {detail.customer.orders.length === 0 && <p className="mt-2 text-slate-500">None</p>}
+              <p className="mt-5 text-xs font-semibold uppercase text-slate-400">Kept aside</p>
+              {detail.customer.orders.length === 0 && <p className="mt-2 text-slate-400">None</p>}
               {detail.customer.orders.map((o) => (
-                <div key={o.id} className="mt-2 rounded-lg bg-slate-50 p-2">
+                <div key={o.id} className="mt-2 rounded-lg bg-white/[0.03] p-2">
                   <p className="font-medium">{o.items.map((i) => i.product.name).join(", ")}</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-400">
                     Order #{o.id} · ₹{o.total.toLocaleString("en-IN")} · {o.status}
                   </p>
                 </div>
               ))}
             </aside>
           </div>
-          <div className="flex gap-3 border-t border-slate-200 bg-white px-6 py-3">
+          <div className="flex gap-3 border-t border-white/10 bg-white/[0.04] px-6 py-3">
             <textarea
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
@@ -172,7 +172,7 @@ export function Inbox({ activeId }: { activeId: number | null }) {
               }}
               rows={2}
               placeholder={detail.mode === "staff" ? "Type your reply…" : "Type a reply to take over this chat…"}
-              className="flex-1 resize-none rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+              className="flex-1 resize-none rounded-lg border border-white/15 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
             />
             <button onClick={send} disabled={busy || !draft.trim()} className="btn-primary self-end">
               Send
@@ -180,7 +180,7 @@ export function Inbox({ activeId }: { activeId: number | null }) {
           </div>
         </div>
       ) : (
-        <div className="flex flex-1 items-center justify-center text-sm text-slate-500">Choose a chat on the left.</div>
+        <div className="flex flex-1 items-center justify-center text-sm text-slate-400">Choose a chat on the left.</div>
       )}
     </div>
   );

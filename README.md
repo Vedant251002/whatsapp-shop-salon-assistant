@@ -90,4 +90,4 @@ Runs the real bot against a fresh test database: booking with the right staff, n
 
 ### Tech
 
-Next.js 14, TypeScript, Tailwind CSS, Prisma with SQLite, Vitest.
+Next.js 14, TypeScript, Tailwind CSS (dark glass design), Prisma with SQLite, Vitest.

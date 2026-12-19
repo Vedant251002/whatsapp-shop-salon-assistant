@@ -16,7 +16,7 @@ export function Bubble({ m, perspective }: { m: ChatMessage; perspective: "staff
   if (m.sender === "system") {
     return (
       <div className="my-2 flex justify-center">
-        <span className="rounded-full bg-white/80 px-3 py-1 text-xs italic text-slate-600 shadow-sm">{m.body}</span>
+        <span className="rounded-full bg-[#182229] px-3 py-1 text-xs italic text-[#8696a0] shadow-sm">{m.body}</span>
       </div>
     );
   }
@@ -25,14 +25,14 @@ export function Bubble({ m, perspective }: { m: ChatMessage; perspective: "staff
   return (
     <div className={`my-1 flex ${mine ? "justify-end" : "justify-start"}`}>
       <div
-        className={`max-w-[80%] rounded-lg px-3 py-2 text-sm shadow-sm ${
-          mine ? (m.sender === "staff" ? "bg-amber-100" : "bg-[#d9fdd3]") : "bg-white"
+        className={`max-w-[80%] rounded-lg px-3 py-2 text-sm text-[#e9edef] shadow-sm ${
+          mine ? (m.sender === "staff" ? "bg-[#4a3b12] ring-1 ring-amber-400/30" : "bg-[#005c4b]") : "bg-[#202c33]"
         }`}
       >
         {tag && (
           <span
             className={`mb-1 inline-block rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
-              tag === "Bot" ? "bg-violet-100 text-violet-700" : "bg-amber-200 text-amber-800"
+              tag === "Bot" ? "bg-violet-500/30 text-violet-200" : "bg-amber-500/30 text-amber-200"
             }`}
           >
             {tag}
@@ -41,7 +41,7 @@ export function Bubble({ m, perspective }: { m: ChatMessage; perspective: "staff
         <div>
           <WaText text={m.body} />
         </div>
-        <div className="mt-1 text-right text-[10px] text-slate-500">{time(m.createdAt)}</div>
+        <div className="mt-1 text-right text-[10px] text-[#8696a0]">{time(m.createdAt)}</div>
       </div>
     </div>
   );

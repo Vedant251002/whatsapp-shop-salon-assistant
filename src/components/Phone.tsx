@@ -44,17 +44,17 @@ export function Phone() {
 
   return (
     <div className="flex flex-col items-center gap-6 lg:flex-row lg:items-start">
-      <div className="w-[380px] shrink-0 overflow-hidden rounded-[2.5rem] border-[10px] border-slate-900 bg-slate-900 shadow-2xl">
-        <div className="flex items-center gap-3 bg-[#075e54] px-4 py-3 text-white">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-200 text-emerald-900">✦</div>
+      <div className="w-[380px] shrink-0 overflow-hidden rounded-[2.5rem] border-[10px] border-slate-800 bg-slate-800 shadow-[0_0_60px_-10px] shadow-emerald-500/40">
+        <div className="flex items-center gap-3 bg-[#202c33] px-4 py-3 text-[#e9edef]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 text-white">✦</div>
           <div>
             <p className="text-sm font-semibold leading-tight">Glow &amp; Grace Salon</p>
-            <p className="text-[11px] text-emerald-100">{sending ? "typing…" : "Business account"}</p>
+            <p className="text-[11px] text-[#8696a0]">{sending ? "typing…" : "Business account"}</p>
           </div>
         </div>
         <div className="wa-bg h-[520px] overflow-y-auto px-3 py-3">
           {messages.length === 0 && (
-            <p className="mt-6 rounded-lg bg-[#fff5c4] p-3 text-center text-xs text-slate-600">
+            <p className="mt-6 rounded-lg bg-[#182229] p-3 text-center text-xs text-[#ffd279]">
               Send <strong>Hi</strong> to start, just like a customer would on WhatsApp.
             </p>
           )}
@@ -68,13 +68,13 @@ export function Phone() {
             e.preventDefault();
             send(text);
           }}
-          className="flex gap-2 bg-[#f0f2f5] px-3 py-2"
+          className="flex gap-2 bg-[#202c33] px-3 py-2"
         >
           <input
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Message"
-            className="flex-1 rounded-full bg-white px-4 py-2 text-sm focus:outline-none"
+            className="flex-1 rounded-full bg-[#2a3942] px-4 py-2 text-sm text-[#e9edef] placeholder:text-[#8696a0] focus:outline-none"
           />
           <button type="submit" className="flex h-9 w-9 items-center justify-center rounded-full bg-[#00a884] text-white" aria-label="Send">
             ➤
@@ -85,21 +85,21 @@ export function Phone() {
       <div className="max-w-md space-y-5">
         <div className="card p-5">
           <p className="font-semibold">You are the customer</p>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-400">
             This phone talks to the same assistant your customers reach on WhatsApp. Open the Inbox in another tab to watch the chat arrive, or
             take it over and reply as staff.
           </p>
           <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
             <label className="flex flex-col gap-1">
-              <span className="text-xs text-slate-500">Your name</span>
-              <input value={name} onChange={(e) => setName(e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2" />
+              <span className="text-xs text-slate-400">Your name</span>
+              <input value={name} onChange={(e) => setName(e.target.value)} className="input" />
             </label>
             <label className="flex flex-col gap-1">
-              <span className="text-xs text-slate-500">Phone number</span>
+              <span className="text-xs text-slate-400">Phone number</span>
               <input
                 value={phone}
                 onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
-                className="rounded-lg border border-slate-300 px-3 py-2"
+                className="input"
               />
             </label>
           </div>
@@ -108,7 +108,7 @@ export function Phone() {
           <p className="text-sm font-semibold">Things to try</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {QUICK.map((q) => (
-              <button key={q} onClick={() => send(q)} className="rounded-full bg-emerald-50 px-3 py-1.5 text-sm text-emerald-800 hover:bg-emerald-100">
+              <button key={q} onClick={() => send(q)} className="rounded-full bg-emerald-500/10 px-3 py-1.5 text-sm text-emerald-200 ring-1 ring-emerald-400/30 transition hover:bg-emerald-500/20 hover:shadow-[0_0_16px_-4px] hover:shadow-emerald-400">
                 {q}
               </button>
             ))}

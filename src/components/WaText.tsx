@@ -10,7 +10,7 @@ export function WaText({ text }: { text: string }) {
         if (/^_[^_]+_$/.test(p)) return <em key={i}>{p.slice(1, -1)}</em>;
         if (/^https?:\/\//.test(p))
           return (
-            <a key={i} href={p} target="_blank" rel="noreferrer" className="text-sky-700 underline">
+            <a key={i} href={p} target="_blank" rel="noreferrer" className="text-sky-300 underline">
               {p}
             </a>
           );

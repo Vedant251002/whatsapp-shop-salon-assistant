@@ -17,7 +17,7 @@ export function StockToggle({ id, initial }: { id: number; initial: boolean }) {
   return (
     <button
       onClick={toggle}
-      className={`rounded-full px-3 py-1 text-xs font-medium ${inStock ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}
+      className={`rounded-full px-3 py-1 text-xs font-medium ${inStock ? "bg-emerald-500/10 text-emerald-300" : "bg-white/[0.06] text-slate-400"}`}
     >
       {inStock ? "In stock" : "Out of stock"}
     </button>

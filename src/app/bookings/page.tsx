@@ -26,15 +26,15 @@ export default async function Bookings({ searchParams }: { searchParams: { day?:
     <div className="mx-auto max-w-6xl px-8 py-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">Appointments</h1>
-          <p className="mt-1 text-sm text-slate-500">Booked by customers on WhatsApp, shown by staff member.</p>
+          <h1 className="glow-text text-3xl font-semibold tracking-tight">Appointments</h1>
+          <p className="mt-1 text-sm text-slate-400">Booked by customers on WhatsApp, shown by staff member.</p>
         </div>
         <div className="flex gap-2">
           {Array.from({ length: 7 }, (_, i) => (
             <Link
               key={i}
               href={`/bookings?day=${i}`}
-              className={`rounded-lg px-3 py-1.5 text-sm ${i === dayOffset ? "bg-emerald-600 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"}`}
+              className={`rounded-lg px-3 py-1.5 text-sm ${i === dayOffset ? "bg-emerald-600 text-white" : "bg-white/[0.04] text-slate-300 ring-1 ring-white/10 hover:bg-white/[0.03]"}`}
             >
               {formatDay(localDayStart(i))}
             </Link>
@@ -43,28 +43,28 @@ export default async function Bookings({ searchParams }: { searchParams: { day?:
       </div>
 
       {closed ? (
-        <div className="card mt-6 p-10 text-center text-slate-500">The salon is closed on this day.</div>
+        <div className="card mt-6 p-10 text-center text-slate-400">The salon is closed on this day.</div>
       ) : (
         <div className="card mt-6 overflow-hidden">
           <div className="grid" style={{ gridTemplateColumns: `72px repeat(${staff.length}, minmax(0, 1fr))` }}>
-            <div className="border-b border-slate-200 bg-slate-50" />
+            <div className="border-b border-white/10 bg-white/[0.03]" />
             {staff.map((s) => (
-              <div key={s.id} className="border-b border-l border-slate-200 bg-slate-50 px-4 py-3">
+              <div key={s.id} className="border-b border-l border-white/10 bg-white/[0.03] px-4 py-3">
                 <p className="text-sm font-semibold">{s.name}</p>
-                <p className="text-xs text-slate-500">{s.role}</p>
+                <p className="text-xs text-slate-400">{s.role}</p>
               </div>
             ))}
             <div className="relative" style={{ height: hours.length * HOUR_PX }}>
               {hours.map((h, i) => (
-                <div key={h} className="absolute right-2 text-xs text-slate-400" style={{ top: i * HOUR_PX + 4 }}>
+                <div key={h} className="absolute right-2 text-xs text-slate-500" style={{ top: i * HOUR_PX + 4 }}>
                   {h > 12 ? h - 12 : h} {h >= 12 ? "PM" : "AM"}
                 </div>
               ))}
             </div>
             {staff.map((s) => (
-              <div key={s.id} className="relative border-l border-slate-200" style={{ height: hours.length * HOUR_PX }}>
+              <div key={s.id} className="relative border-l border-white/10" style={{ height: hours.length * HOUR_PX }}>
                 {hours.map((h, i) => (
-                  <div key={h} className="absolute inset-x-0 border-t border-slate-100" style={{ top: i * HOUR_PX }} />
+                  <div key={h} className="absolute inset-x-0 border-t border-white/5" style={{ top: i * HOUR_PX }} />
                 ))}
                 {bookings
                   .filter((b) => b.staffId === s.id)
@@ -75,11 +75,11 @@ export default async function Bookings({ searchParams }: { searchParams: { day?:
                     return (
                       <div
                         key={b.id}
-                        className="absolute inset-x-2 overflow-hidden rounded-lg border-l-4 border-emerald-500 bg-emerald-50 px-2 py-1 text-xs"
+                        className="absolute inset-x-2 overflow-hidden rounded-lg border-l-4 border-emerald-500 bg-emerald-500/10 px-2 py-1 text-xs"
                         style={{ top: top + 2, height: height - 4 }}
                       >
-                        <p className="font-semibold text-emerald-900">{b.customer.name ?? formatPhone(b.customer.phone)}</p>
-                        <p className="text-emerald-800">
+                        <p className="font-semibold text-emerald-300">{b.customer.name ?? formatPhone(b.customer.phone)}</p>
+                        <p className="text-emerald-300">
                           {b.service.name} · {formatTime(b.start)}
                         </p>
                       </div>
