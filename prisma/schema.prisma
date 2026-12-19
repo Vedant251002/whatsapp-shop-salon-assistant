@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Business {
+  id          Int    @id @default(1)
+  name        String
+  tagline     String
+  address     String
+  mapsUrl     String
+  openHour    Int    // 24h clock, e.g. 10
+  closeHour   Int    // e.g. 20
+  closedDays  String // comma separated weekday numbers, 0 = Sunday
+  currency    String @default("INR")
+}
+
+model Product {
+  id          Int     @id @default(autoincrement())
+  name        String
+  category    String
+  price       Int // in rupees
+  description String
+  emoji       String
+  inStock     Boolean @default(true)
+  orderItems  OrderItem[]
+}
+
+model Service {
+  id          Int       @id @default(autoincrement())
+  name        String
+  durationMin Int
+  price       Int
+  kind        String    @default("hair") // "hair" or "beauty": which staff can do it
+  bookings    Booking[]
+}
+
+model Staff {
+  id       Int       @id @default(autoincrement())
+  name     String
+  role     String
+  kinds    String    @default("hair,beauty") // service kinds this person does
+  bookings Booking[]
+}
+
+model Customer {
+  id            Int            @id @default(autoincrement())
+  phone         String         @unique
+  name          String?
+  createdAt     DateTime       @default(now())
+  conversation  Conversation?
+  bookings      Booking[]
+  orders        Order[]
+}
+
+model Conversation {
+  id             Int       @id @default(autoincrement())
+  customerId     Int       @unique
+  customer       Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  mode           String    @default("bot") // "bot" or "staff"
+  takenOverBy    String?
+  needsStaff     Boolean   @default(false)
+  state          String    @default("{}") // bot flow state as JSON
+  lastActivityAt DateTime  @default(now())
+  messages       Message[]
+}
+
+model Message {
+  id             Int          @id @default(autoincrement())
+  conversationId Int
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender         String // "customer" | "bot" | "staff" | "system"
+  body           String
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+model Booking {
+  id         Int      @id @default(autoincrement())
+  customerId Int
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  serviceId  Int
+  service    Service  @relation(fields: [serviceId], references: [id])
+  staffId    Int
+  staff      Staff    @relation(fields: [staffId], references: [id])
+  start      DateTime
+  end        DateTime
+  status     String   @default("confirmed") // "confirmed" | "cancelled"
+  createdAt  DateTime @default(now())
+
+  @@index([start])
+}
+
+model Order {
+  id         Int         @id @default(autoincrement())
+  customerId Int
+  customer   Customer    @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  status     String      @default("new") // "new" | "ready" | "collected"
+  total      Int
+  createdAt  DateTime    @default(now())
+  items      OrderItem[]
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  price     Int
+}
